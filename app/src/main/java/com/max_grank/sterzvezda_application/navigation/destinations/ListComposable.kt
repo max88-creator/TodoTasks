@@ -7,16 +7,21 @@ import androidx.navigation.navArgument
 import com.max_grank.sterzvezda_application.ui.screens.list.ListScreen
 import com.max_grank.sterzvezda_application.util.Constants.LIST_ARGUMENT_KEY
 import com.max_grank.sterzvezda_application.util.Constants.LIST_SCREEN
+import com.max_grank.sterzvezda_application.view_models.SharedViewModel
 
 fun NavGraphBuilder.listComposable(
-    navigateToTaskScreen: (Int) -> Unit
+    navigateToTaskScreen: (taskId: Int) -> Unit,
+    sharedViewModel: SharedViewModel
 ) {
     composable(
         route = LIST_SCREEN,
-        arguments = listOf(navArgument(LIST_ARGUMENT_KEY){
+        arguments = listOf(navArgument(LIST_ARGUMENT_KEY) {
             type = NavType.StringType
         })
     ) {
-        ListScreen(navigateToTaskScreen = navigateToTaskScreen)
+        ListScreen(
+            navigateToTaskScreen = navigateToTaskScreen,
+            sharedViewModel = sharedViewModel
+        )
     }
 }

@@ -7,10 +7,12 @@ import androidx.navigation.compose.NavHost
 import com.max_grank.sterzvezda_application.navigation.destinations.listComposable
 import com.max_grank.sterzvezda_application.navigation.destinations.taskComposable
 import com.max_grank.sterzvezda_application.util.Constants.LIST_SCREEN
+import com.max_grank.sterzvezda_application.view_models.SharedViewModel
 
 @Composable
 fun SetUpNavigation(
-    navController: NavHostController
+    navController: NavHostController,
+    sharedViewModel: SharedViewModel
 ) {
     val screen = remember(navController) {
         Screens(navController = navController)
@@ -20,7 +22,8 @@ fun SetUpNavigation(
         startDestination = LIST_SCREEN
     ) {
         listComposable(
-            navigateToTaskScreen = screen.task
+            navigateToTaskScreen = screen.task,
+            sharedViewModel = sharedViewModel
         )
         taskComposable(
             navigateToListScreen = screen.list

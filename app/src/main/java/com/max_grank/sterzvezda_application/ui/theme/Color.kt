@@ -8,6 +8,7 @@ val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
 
 val Purple40 = Color(0xFF6650a4)
+val Purple20 = Color(0xFF22086B)
 val LightPurple = Color(0xFF977EE8)
 val LightBlue = Color(0xFF1947BB)
 val LightGray = Color(0xFFFCFCFC)
@@ -21,6 +22,7 @@ val MediumPriorityColor = Color(0xFFFFC114)
 val HighPriorityColor = Color(0xFFFF4646)
 val NonePriorityColor = Color(0xFFFFFFFF)
 val NewColor = Color(0xFF4D004A)
+val OrangeColor = Color(0xFFEE5145)
 
 //val ColorScheme.topAppBarContentColor: Color
 //    get() = if (this.isLight) Color.White else LightGray

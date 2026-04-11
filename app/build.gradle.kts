@@ -40,6 +40,11 @@ android {
 }
 
 dependencies {
+// добавил эти три зависимости вчера предложила нейросеть, не помогло
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

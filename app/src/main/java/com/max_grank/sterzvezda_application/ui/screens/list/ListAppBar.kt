@@ -21,6 +21,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,31 +29,57 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.HistoricalChange
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.room.Delete
 import androidx.wear.compose.material.ContentAlpha
 import com.max_grank.sterzvezda_application.R
 import com.max_grank.sterzvezda_application.components.PriorityItem
-import com.max_grank.sterzvezda_application.components.PriorityPreview
 import com.max_grank.sterzvezda_application.data.models.Priority
-import com.max_grank.sterzvezda_application.ui.theme.LARGE_PADDING
 import com.max_grank.sterzvezda_application.ui.theme.LightBlue
 import com.max_grank.sterzvezda_application.ui.theme.NewColor
 import com.max_grank.sterzvezda_application.ui.theme.Purple40
+import com.max_grank.sterzvezda_application.util.SearchAppBarState
+import com.max_grank.sterzvezda_application.util.TrailingIconState
+import com.max_grank.sterzvezda_application.view_models.SharedViewModel
 
 @Composable
-fun ListAppBar() {
-    DefaultListAppBar(
-        onSearchClicked = {},
-        onSortClicked = {},
-        onDeleteClicked = {}
-    )
+fun ListAppBar(
+    sharedViewModel: SharedViewModel,
+    searchAppBarState: SearchAppBarState,
+    searchTextState: String
+    // searchTextState: MutableState<String>
+) {
+    when (searchAppBarState) {
+        SearchAppBarState.CLOSED -> {
+            DefaultListAppBar(
+                onSearchClicked = {
+                    sharedViewModel.searchAppBarState.value =
+                        SearchAppBarState.OPENED
+                },
+                onSortClicked = {},
+                onDeleteClicked = {}
+            )
+        }
+
+        else -> {
+            SearchAppBar(
+                text = searchTextState,
+                onTextChange = { newText ->
+                    sharedViewModel.searchTextState.value = newText
+                },
+                onCloseClicked = {
+                    sharedViewModel.searchAppBarState.value =
+                        SearchAppBarState.CLOSED
+                    sharedViewModel.searchTextState.value = ""
+                },
+                onSearchClicked = {}
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -184,15 +211,22 @@ fun SearchAppBar(
     onCloseClicked: () -> Unit,
     onSearchClicked: (String) -> Unit
 ) {
+    var trailingIconState by remember {
+        mutableStateOf(TrailingIconState.READY_TO_DELETE)
+    }
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .height(25.dp),
-        color = Purple40
+            .padding(top = 35.dp)
+            .height(55.dp),
+        contentColor = Color.Black,
     ) {
         TextField(
             modifier = Modifier
                 .fillMaxWidth(),
+            colors = TextFieldDefaults.colors(
+                unfocusedTextColor = Purple40
+            ),
             value = text,
             onValueChange = {
                 onTextChange(it)
@@ -217,19 +251,33 @@ fun SearchAppBar(
                     Icon(
                         imageVector = Icons.Filled.Search,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = Color.Black
                     )
                 }
             },
             trailingIcon = {
                 IconButton(onClick = {
-                    onCloseClicked()
+                    when (trailingIconState) {
+                        TrailingIconState.READY_TO_DELETE -> {
+                            onTextChange("")
+                            trailingIconState = TrailingIconState.READY_TO_CLOSE
+                        }
+
+                        TrailingIconState.READY_TO_CLOSE -> {
+                            if (text.isNotEmpty()) {
+                                onTextChange("")
+                            }else {
+                                onCloseClicked()
+                                trailingIconState = TrailingIconState.READY_TO_DELETE
+                            }
+                        }
+                    }
                 }
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = Color.Black
                     )
                 }
             },
@@ -244,22 +292,22 @@ fun SearchAppBar(
         )
     }
 }
+//
+//@Composable
+//@Preview
+//fun DefaultListAppBarPreview() {
+//    DefaultListAppBar(
+//        onSearchClicked = {},
+//        onSortClicked = {},
+//        onDeleteClicked = {}
+//    )
+//}
 
 @Composable
 @Preview
-fun DefaultListAppBarPreview() {
-    DefaultListAppBar(
-        onSearchClicked = {},
-        onSortClicked = {},
-        onDeleteClicked = {}
-    )
-}
-
-@Composable
-@Preview
-fun previewSearchBar() {
+fun PreviewSearchBar() {
     SearchAppBar(
-        text = "Search",
+        text = "",
         onTextChange = {},
         onCloseClicked = {},
         onSearchClicked = {}
