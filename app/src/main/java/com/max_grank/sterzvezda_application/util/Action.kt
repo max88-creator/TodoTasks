@@ -1,4 +1,4 @@
-package com.max_grank.sterzvezda_application
+package com.max_grank.sterzvezda_application.util
 
 enum class Action {
     ADD,

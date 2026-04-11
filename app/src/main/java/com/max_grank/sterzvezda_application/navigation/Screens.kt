@@ -1,7 +1,7 @@
 package com.max_grank.sterzvezda_application.navigation
 
 import androidx.navigation.NavHostController
-import com.max_grank.sterzvezda_application.Action
+import com.max_grank.sterzvezda_application.util.Action
 import com.max_grank.sterzvezda_application.util.Constants.LIST_SCREEN
 
 class Screens(navController: NavHostController) {
